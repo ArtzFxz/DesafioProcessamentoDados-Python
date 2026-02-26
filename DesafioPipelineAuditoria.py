@@ -7,12 +7,9 @@
 # gere um relatório de desempenho nominal para a sua gerência.
 
 
-
 # 1 -> IDENTIFICAÇÃO E COLETA
-nome = input(f"Qual o nome da filial? ")
+nome = input("Qual o nome da filial? ")
 
-total = 0
-quantidade = 0
 valores_vendas = []
 
 while True:
@@ -25,26 +22,65 @@ while True:
     elif venda < 0:
         print("Valor Inválido")
 
-    else:  # maior que 0
+    else:
         valores_vendas.append(venda)
-        quantidade += 1
-    
+
     print(valores_vendas)
 
 
-# 2 -> TRATAMENTO DE DADOS (incompleto)
+# 2 -> TRATAMENTO DE DADOS
 def limpar_vendas(valores_vendas):
     novaLista = []
 
-    if venda > 0 and venda < 10000:
-        novaLista.append(venda)
-        total += 1
-    
-    print(novaLista)
+    for venda in valores_vendas:
+        if venda > 0 and venda < 10000:
+            novaLista.append(venda)
+
+    return novaLista
+
 
 # 3 -> PROCESSAMENTO ESTATISTICO
 def analisar_dados(novaLista):
-    media = sum(novaLista) / len(novaLista)
-    print("Retorno estatistico: ", (total, media))
+    if len(novaLista) == 0:
+        return (0.0, 0.0)
 
-# 4 -> CLASSIFICACÃO DE PERFORMANCE
+    total = sum(novaLista)
+    media = total / len(novaLista)
+
+    return (total, media)
+
+
+# 4 -> CLASSIFICAÇÃO DE PERFORMANCE
+def definir_status(media):
+    if media > 5000:
+        return "Alta Performance"
+    elif 2000 <= media <= 5000:
+        return "Performance Estável"
+    else:
+        return "Performance Crítica"
+
+
+# EXECUÇÃO
+vendas_limpas = limpar_vendas(valores_vendas)
+
+total, media = analisar_dados(vendas_limpas)
+
+status = definir_status(media)
+
+
+# 5 -> RELATORIO DE SAIDA (EXIBIÇÃO)
+
+print("\n===================")
+print(f"RELATÓRIO DE DESEMPENHO - {nome}")
+print("===================")
+
+print(f"Status de Performance: {status}")
+print(f"Faturamento Total: R$ {total:.2f}")
+print(f"Média das Vendas: R$ {media:.2f}")
+
+print("\nVendas Válidas Consideradas:")
+
+for i, venda in enumerate(vendas_limpas, start=1):
+    print(f"{i}. R$ {venda:.2f}")
+
+print("===================")
